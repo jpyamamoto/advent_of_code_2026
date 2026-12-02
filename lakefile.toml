@@ -9,3 +9,8 @@ name = "Aoc2026"
 name = "day1"
 srcDir = "app"
 root = "Day1"
+
+[[lean_exe]]
+name = "day2"
+srcDir = "app"
+root = "Day2"
