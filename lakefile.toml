@@ -14,3 +14,8 @@ root = "Day1"
 name = "day2"
 srcDir = "app"
 root = "Day2"
+
+[[lean_exe]]
+name = "day3"
+srcDir = "app"
+root = "Day3"
