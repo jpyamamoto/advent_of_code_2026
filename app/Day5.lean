@@ -69,16 +69,9 @@ def part1 : List Action → Nat :=
 def part2 (acts : List Action) : Nat :=
   List.sum ∘ Std.HashSet.toList $ bfs (validNexts acts) (⟨ [0], []⟩) (Std.HashSet.emptyWithCapacity)
 
-def main' : IO (List Instr) := do
-  let input ← IO.FS.readFile "./inputs/day05.txt"
-  let contents := parse input
-  return contents
-
 def main : IO Unit := do
   let input ← IO.FS.readFile "./inputs/day05.txt"
   let contents := List.map toAction $ parse input
 
   IO.println s!"Part 1: {part1 contents}" 
   IO.println s!"Part 2: {part2 contents}" 
-
-#eval main
