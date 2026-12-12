@@ -95,5 +95,3 @@ def main : IO Unit := do
 
   IO.println s!"Part 1: {part1 contents}" 
   IO.println s!"Part 2: {p2}" 
-
-#eval main
