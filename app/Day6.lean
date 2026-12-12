@@ -3,13 +3,6 @@ import Std.Data.HashSet
 
 abbrev Grid := Array (List Nat)
 abbrev Point := Nat × Nat
-abbrev PointI := Int × Int
-
-instance : HAdd PointI PointI PointI where
-  hAdd := fun (x₁,y₁) (x₂,y₂) => (x₁+x₂,y₁+y₂)
-
-instance : HSub PointI PointI PointI where
-  hSub := fun (x₁,y₁) (x₂,y₂) => (x₁-x₂,y₁-y₂)
 
 def parseConn (s : String) : Option (Nat × List Nat) :=
   match s.trimAsciiEnd.split '-' |>.toList with
