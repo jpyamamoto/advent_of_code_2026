@@ -1,3 +1,4 @@
+abbrev Point := Nat × Nat
 abbrev PointI := Int × Int
 
 instance : HAdd PointI PointI PointI where

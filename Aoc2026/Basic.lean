@@ -58,3 +58,8 @@ partial def dfs {α : Type u} {β : Type v} {ψ : Type w}
     | [] => ⟨ none , visited ⟩
 
   loop ∅ init
+
+def splitString {ρ : Type} {σ : String.Slice → Type} 
+  [(s : String.Slice) → Std.Iterator (σ s) Id (String.Slice.Pattern.SearchStep s)]
+    (s : String) (p : ρ) [inst : String.Slice.Pattern.ToForwardSearcher p σ] : List String :=
+  (s.split p).toList.map (·.toString)

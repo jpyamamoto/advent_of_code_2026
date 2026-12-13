@@ -24,3 +24,28 @@ root = "Day3"
 name = "day4"
 srcDir = "app"
 root = "Day4"
+
+[[lean_exe]]
+name = "day5"
+srcDir = "app"
+root = "Day5"
+
+[[lean_exe]]
+name = "day6"
+srcDir = "app"
+root = "Day6"
+
+[[lean_exe]]
+name = "day7"
+srcDir = "app"
+root = "Day7"
+
+[[lean_exe]]
+name = "day8"
+srcDir = "app"
+root = "Day8"
+
+[[lean_exe]]
+name = "day9"
+srcDir = "app"
+root = "Day9"
