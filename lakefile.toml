@@ -2,6 +2,11 @@ name = "aoc_2026"
 version = "0.1.0"
 defaultTargets = ["aoc_2026"]
 
+[[require]]
+name = "batteries"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
 [[lean_lib]]
 name = "Aoc2026"
 
@@ -49,3 +54,8 @@ root = "Day8"
 name = "day9"
 srcDir = "app"
 root = "Day9"
+
+[[lean_exe]]
+name = "day10"
+srcDir = "app"
+root = "Day10"

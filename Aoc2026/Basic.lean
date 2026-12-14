@@ -1,7 +1,12 @@
+import Std.Data.HashSet.Basic
 import Std.Data.HashMap.Basic
 import Std.Data.HashMap.AdditionalOperations
+import Batteries.Data.BinaryHeap
+
+open Std (HashSet)
 open Std (HashMap)
 open Std (Queue)
+open Batteries (BinaryHeap)
 
 def countOccurrences {α : Type u} [BEq α] [Hashable α] : List α → Std.HashMap α Nat := 
   Std.HashMap.map (fun _ => List.length) ∘ List.groupByKey id
@@ -58,6 +63,44 @@ partial def dfs {α : Type u} {β : Type v} {ψ : Type w}
     | [] => ⟨ none , visited ⟩
 
   loop ∅ init
+
+private structure PQEntry (α : Type) where
+  fCost : Nat
+  depth : Nat
+  state : α
+
+private instance {α : Type} : Ord (PQEntry α) where
+  compare a b := compare b.fCost a.fCost
+
+partial def aStar {α : Type} [BEq α] [Hashable α]
+    (next : α → List α)
+    (heuristic : α → Nat)
+    (isGoal : α → Bool)
+    (init : List α) : Option Nat :=
+  let initHeap : BinaryHeap (PQEntry α) :=
+    init.foldl (fun h s => h.insert { fCost := heuristic s, depth := 0, state := s }) ∅
+
+  let rec loop (vis : HashSet α) (pq : BinaryHeap (PQEntry α)) : Option Nat :=
+    match pq.max with
+    | none => none
+    | some curr =>
+      let pq' := pq.popMax
+      if vis.contains curr.state then
+        loop vis pq'
+      else if isGoal curr.state then
+        some curr.depth
+      else
+        let vis' := vis.insert curr.state
+        let nextDepth := curr.depth + 1
+        let pq'' := (next curr.state).foldl (fun h nxt =>
+          if vis'.contains nxt then
+            h
+          else
+            h.insert { fCost := nextDepth + heuristic nxt, depth := nextDepth, state := nxt }
+        ) pq'
+        loop vis' pq''
+
+  loop ∅ initHeap
 
 def splitString {ρ : Type} {σ : String.Slice → Type} 
   [(s : String.Slice) → Std.Iterator (σ s) Id (String.Slice.Pattern.SearchStep s)]
